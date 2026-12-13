@@ -8,7 +8,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background: radial-gradient(1200px 700px at 30% -10%, #16405a 0%, #0a2436 55%, #061724 100%);
+    background:
+      radial-gradient(900px 340px at 82% -6%, rgba(255,209,102,.20), transparent 62%),
+      radial-gradient(1200px 700px at 30% -10%, #1a4d6e 0%, #0a2436 55%, #061724 100%);
     color: #eaf6fb; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     overflow: hidden; user-select: none;
   }
@@ -50,13 +52,18 @@
   .board {
     display: grid; grid-template-columns: repeat(11, 76px); grid-template-rows: repeat(8, 76px);
     border: 3px solid #2b6a8a; border-radius: 12px; overflow: hidden;
-    box-shadow: 0 14px 40px rgba(0,0,0,.5);
+    box-shadow: 0 14px 40px rgba(0,0,0,.5), 0 0 0 6px rgba(8,38,56,.9), 0 0 34px rgba(56,189,248,.22);
+    background: linear-gradient(180deg, #1d5c46, #14402f);
   }
-  .tile { position: relative; border-right: 1px solid rgba(10,36,54,.55); border-bottom: 1px solid rgba(10,36,54,.55); cursor: pointer; }
-  .tile .terr { position: absolute; inset: 0; font-size: 30px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 2px 5px; opacity: .8; }
-  .t-plain { background: #2e6b4f; } .t-plain.alt { background: #2a6247; }
-  .t-forest { background: #1d4d33; } .t-pool { background: #175d7d; }
-  .t-high { background: #7d6a45; } .t-rock { background: #4b5563; } .t-cause { background: #8a7a5c; }
+  .tile { position: relative; border-right: 1px solid rgba(10,36,54,.55); border-bottom: 1px solid rgba(10,36,54,.55); cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -10px 14px rgba(0,0,0,.22); }
+  .tile .terr { position: absolute; inset: 0; opacity: .95; pointer-events: none; }
+  .tile .terr svg { width: 100%; height: 100%; display: block; }
+  .t-plain { background: linear-gradient(160deg, #35795a, #265c42); } .t-plain.alt { background: linear-gradient(160deg, #2f6f51, #21523b); }
+  .t-forest { background: linear-gradient(160deg, #225c3c, #143d27); }
+  .t-pool { background: radial-gradient(90px 60px at 50% 38%, #1f7fa8, #0f4a68 78%); }
+  .t-high { background: linear-gradient(160deg, #8f7a52, #66552f); } .t-rock { background: linear-gradient(160deg, #5d6878, #3d4654); }
+  .t-cause { background: linear-gradient(160deg, #9c8a64, #74644a); }
   .tile.flooded::after {
     content: ""; position: absolute; inset: 0; z-index: 2;
     background: repeating-linear-gradient(115deg, rgba(56,170,240,.42) 0 10px, rgba(20,110,190,.42) 10px 20px);
@@ -74,11 +81,9 @@
     font-size: 52px; font-weight: 900; text-shadow: 0 2px 8px #0369a1, 0 0 18px #38bdf8; letter-spacing: 34px; }
   /* ---------- units ---------- */
   .unit { position: absolute; inset: 2px; z-index: 6; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-  .unit .fig { width: 52px; height: 52px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.65)); }
+  .unit .fig { width: 52px; height: 52px; filter: drop-shadow(0 4px 4px rgba(0,0,0,.7)); }
   .unit .fig svg { width: 100%; height: 100%; }
-  .unit.player .fig { color: #ffe9a8; }
-  .unit.foe .fig { color: #ff8fa3; }
-  .unit.boss .fig { width: 62px; height: 62px; color: #fda4af; }
+  .unit.boss .fig { width: 62px; height: 62px; }
   .unit .ring { position: absolute; bottom: 12px; width: 54px; height: 16px; border-radius: 50%;
     border: 3px solid rgba(255,209,102,.9); z-index: -1; }
   .unit.foe .ring { border-color: rgba(251,113,133,.9); }

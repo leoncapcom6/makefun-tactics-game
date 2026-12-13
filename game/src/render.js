@@ -6,16 +6,18 @@
 import { COLS, ROWS, tideArrow } from './maps.js';
 import { key, isFlooded, floodDepth, previewAttack } from './combat.js';
 import { CLASSES, FACTIONS } from './roster.js';
+import { figSVG, terrainSVG } from './art.js';
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
 const TERR_CLASS = { '.': 't-plain', F: 't-forest', W: 't-pool', H: 't-high', R: 't-rock', C: 't-cause' };
-const TERR_ICON = { '.': '', F: '🌿', W: '〰️', H: '⛰️', R: '🪨', C: '🟫' };
 
+// Figures are painted by art.js: two-tone faction gradients with an
+// ink outline, so class silhouettes stay distinct at thumbnail size.
 export function fig(unit) {
-  return `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${unit.shape}</svg>`;
+  return figSVG(unit);
 }
 
 function intentBadge(unit, big) {
@@ -66,7 +68,7 @@ export function boardHTML(state) {
         state.cursor.x === x && state.cursor.y === y ? 'cursor' : ''].join(' ');
       const unit = byTile.get(k);
       cells += `<div class="${cls}" data-x="${x}" data-y="${y}">
-        <div class="terr">${TERR_ICON[t]}</div>${unit ? unitHTML(state, unit) : ''}</div>`;
+        <div class="terr">${terrainSVG(t, x, y)}</div>${unit ? unitHTML(state, unit) : ''}</div>`;
     }
   }
   const depth = floodDepth(state);
